@@ -1,194 +1,454 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHΔDØW ULTIMATE ARSENAL | NO REPETITION</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-    :root { --bg: #010409; --panel: #0d1117; --accent: #00ff88; --cyan: #00d4ff; --text: #c9d1d9; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background-color: var(--bg); color: var(--text); font-family: 'IBM Plex Mono', monospace; }
-    canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.1; }
-    nav { background: rgba(13, 17, 23, 0.95); border-bottom: 2px solid var(--accent); padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-family: 'Orbitron'; color: var(--accent); font-size: 1.5rem; font-weight: 900; }
-    .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
-    .stat-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-    .stat-item { background: var(--panel); border: 1px solid #30363d; padding: 1rem; border-radius: 8px; text-align: center; border-bottom: 3px solid var(--accent); }
-    .search-bar { width: 100%; max-width: 800px; margin: 0 auto 3rem; display: block; background: #161b22; border: 1px solid #30363d; padding: 1rem; border-radius: 50px; color: #fff; outline: none; text-align: center; }
-    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-    .tool-card { background: var(--panel); border: 1px solid #30363d; border-radius: 12px; padding: 1.5rem; transition: 0.3s; display: flex; flex-direction: column; }
-    .tool-card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-    .cat-tag { font-size: 0.6rem; color: var(--accent); background: rgba(0,255,136,0.1); padding: 2px 8px; border-radius: 4px; align-self: flex-start; margin-bottom: 10px; }
-    .tool-title { font-family: 'Orbitron'; font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
-    .tool-desc { font-size: 0.75rem; color: #8b949e; margin-bottom: 15px; line-height: 1.4; min-height: 40px; }
-    .cmd-box { background: #010409; padding: 10px; border-radius: 6px; border: 1px solid #21262d; margin-bottom: 8px; }
-    .cmd-label { font-size: 0.6rem; color: var(--cyan); display: block; margin-bottom: 4px; }
-    .cmd-text { font-size: 0.7rem; color: var(--accent); word-break: break-all; font-weight: bold; }
-    .btn { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 8px; border-radius: 4px; cursor: pointer; font-size: 0.7rem; font-family: 'Orbitron'; margin-top: auto; transition: 0.3s; }
-    .btn:hover { background: var(--accent); color: #000; }
-    .toast { position: fixed; bottom: 20px; left: 20px; background: var(--accent); color: #000; padding: 12px 24px; border-radius: 5px; font-weight: 900; display: none; z-index: 10000; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric — Drive Beyond</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: 0 0% 0%;
+            --foreground: 0 0% 12%;
+            --primary: 0 0% 95%;
+            --primary-foreground: 0 0% 12%;
+            --accent-warm: 25 100% 50%;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: hsl(var(--background));
+            color: hsl(var(--primary));
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-scale-up {
+            animation: scaleUp 0.6s ease-out forwards;
+        }
+
+        .glass-card {
+            background: rgba(242, 242, 242, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(242, 242, 242, 0.1);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'hsl(0, 0%, 0%)',
+                        foreground: 'hsl(0, 0%, 12%)',
+                        primary: {
+                            DEFAULT: 'hsl(0, 0%, 95%)',
+                            foreground: 'hsl(0, 0%, 12%)',
+                        },
+                        accent: {
+                            warm: 'hsl(25, 100%, 50%)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-<canvas id="matrix"></canvas>
-<nav><div class="logo">SHΔDØW_ULTIMATE</div><div id="clock" style="color:var(--cyan)">00:00:00</div></nav>
-<div class="container">
-    <div class="stat-bar">
-        <div class="stat-item"><span style="display:block; font-size:1.5rem; color:#fff">82</span><span style="font-size:0.6rem">UNIQUE TOOLS</span></div>
-        <div class="stat-item"><span style="display:block; font-size:1.5rem; color:var(--accent)">100%</span><span style="font-size:0.6rem">VERIFIED</span></div>
+<body class="bg-background text-primary">
+
+    <!-- Section 1: Navbar -->
+    <nav id="navbar" class="fixed top-6 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl z-50 px-6 py-3 rounded-full border border-transparent transition-all duration-300 ease-in-out">
+        <div class="flex items-center justify-between">
+            <a href="#" id="logo" class="text-2xl font-bold tracking-tight text-black transition-colors">
+                Electric<span class="text-accent-warm">.</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#services-section" class="text-sm font-medium hover:text-white transition-colors relative group py-2 px-4">
+                    Services
+                    <span class="absolute inset-0 bg-white/10 rounded-full scale-0 group-hover:scale-100 transition-transform -z-10"></span>
+                </a>
+                <a href="#about-section" class="text-sm font-medium hover:text-white transition-colors relative group py-2 px-4">
+                    About
+                    <span class="absolute inset-0 bg-white/10 rounded-full scale-0 group-hover:scale-100 transition-transform -z-10"></span>
+                </a>
+                <a href="#" class="text-sm font-medium hover:text-white transition-colors relative group py-2 px-4">
+                    Team
+                    <span class="absolute inset-0 bg-white/10 rounded-full scale-0 group-hover:scale-100 transition-transform -z-10"></span>
+                </a>
+                <a href="#" class="text-sm font-medium hover:text-white transition-colors relative group py-2 px-4">
+                    Contact
+                    <span class="absolute inset-0 bg-white/10 rounded-full scale-0 group-hover:scale-100 transition-transform -z-10"></span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button id="cta-button" class="flex items-center gap-2 bg-black text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300">
+                    Get Started
+                    <span class="flex items-center justify-center w-5 h-5 rounded-full bg-foreground text-primary">
+                        <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                    </span>
+                </button>
+                <button id="mobile-menu-toggle" class="md:hidden text-primary">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl hidden flex-col items-center justify-center gap-8 transition-all duration-500">
+        <button id="mobile-menu-close" class="absolute top-8 right-8 text-primary">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#services-section" class="text-3xl font-bold hover:text-accent-warm transition-colors">Services</a>
+        <a href="#about-section" class="text-3xl font-bold hover:text-accent-warm transition-colors">About</a>
+        <a href="#" class="text-3xl font-bold hover:text-accent-warm transition-colors">Team</a>
+        <a href="#" class="text-3xl font-bold hover:text-accent-warm transition-colors">Contact</a>
+        <button class="mt-4 flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-bold">
+            Get Started
+            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+        </button>
     </div>
-    <input type="text" id="toolSearch" class="search-bar" placeholder="ابحث عن أي أداة من الـ 82 أداة الحقيقية...">
-    <div class="tools-grid" id="toolsGrid"></div>
-</div>
-<div id="toast" class="toast">COPIED TO CLIPBOARD! 💀</div>
 
-<script>
-    const tools = [
-        // Exploitation
-        { name: "Metasploit", cat: "Exploit", desc: "أقوى إطار عمل لاختبار الاختراق وتوليد الثغرات.", ins: "pkg install wget && wget https://raw.githubusercontent.com/gushmazuko/metasploit_in_termux/master/metasploit.sh && bash metasploit.sh", run: "msfconsole" },
-        { name: "SQLmap", cat: "Database", desc: "أداة آلية لاكتشاف واستغلال ثغرات SQL Injection.", ins: "git clone --depth 1 https://github.com/sqlmapproject/sqlmap.git", run: "python2 sqlmap.py" },
-        { name: "Routersploit", cat: "Hardware", desc: "إطار عمل مخصص لاختراق أجهزة الراوتر والـ IoT.", ins: "pip install routersploit", run: "rsf" },
-        { name: "Beef-XSS", cat: "Browser", desc: "اختراق متصفحات الويب والتحكم بها عن بعد.", ins: "pkg install ruby && gem install beef", run: "beef" },
-        { name: "ExploitDB", cat: "Data", desc: "الأرشيف الرسمي للثغرات البرمجية الجاهزة.", ins: "git clone https://github.com/offensive-security/exploitdb.git", run: "./searchsploit" },
-        
-        // Phishing
-        { name: "Zphisher", cat: "Phishing", desc: "أداة تصيد شاملة لأكثر من 30 موقع تواصل.", ins: "git clone https://github.com/htr-tech/zphisher", run: "bash zphisher.sh" },
-        { name: "Nexphisher", cat: "Phishing", desc: "أداة تصيد متطورة مع صفحات تسجيل دخول مزورة.", ins: "git clone https://github.com/htr-tech/nexphisher", run: "bash nexphisher" },
-        { name: "PyPhisher", cat: "Phishing", desc: "أداة تصيد تعتمد على بايثون مع روابط Ngrok.", ins: "git clone https://github.com/KasRoudra/PyPhisher", run: "python3 pyphisher.py" },
-        { name: "SocialFish", cat: "Phishing", desc: "أداة هندسة اجتماعية متقدمة لجمع المعلومات.", ins: "git clone https://github.com/UndeadSec/SocialFish", run: "python3 SocialFish.py" },
-        { name: "BlackEye", cat: "Phishing", desc: "سكربت تصيد بسيط وفعال جداً.", ins: "git clone https://github.com/An0nUD4Y/blackeye", run: "bash blackeye.sh" },
+    <!-- Section 2: Hero -->
+    <section id="hero-section" class="relative h-screen w-full flex items-center overflow-hidden">
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
+            <source src="https://mixkit.imgix.net/videos/preview/mixkit-top-view-of-a-car-driving-on-the-highway-34364-0.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-black/40"></div>
 
-        // Information Gathering (OSINT)
-        { name: "Sherlock", cat: "OSINT", desc: "البحث عن الحسابات عبر اسم المستخدم في الإنترنت.", ins: "git clone https://github.com/sherlock-project/sherlock.git", run: "python3 sherlock [user]" },
-        { name: "PhoneInfoga", cat: "OSINT", desc: "جمع معلومات عن أرقام الهواتف وتحديد موقعها.", ins: "git clone https://github.com/sundowndev/phoneinfoga", run: "./phoneinfoga scan -n [num]" },
-        { name: "Seeker", cat: "Location", desc: "تحديد الموقع الجغرافي للهدف عبر رابط GPS.", ins: "git clone https://github.com/thewhiteh4t/seeker", run: "python3 seeker.py" },
-        { name: "Red_Hawk", cat: "Scanner", desc: "أداة شاملة لجمع معلومات المواقع وفحص الثغرات.", ins: "git clone https://github.com/Tuhinshubhra/RED_HAWK", run: "php rhawk.php" },
-        { name: "Recon-ng", cat: "OSINT", desc: "إطار عمل احترافي لجمع المعلومات الاستخباراتية.", ins: "git clone https://github.com/lanmaster53/recon-ng", run: "./recon-ng" },
-        { name: "TheHarvester", cat: "OSINT", desc: "جمع رسائل البريد والأسماء من مصادر مفتوحة.", ins: "git clone https://github.com/laramies/theHarvester", run: "python3 theHarvester.py" },
-        { name: "Infoga", cat: "Email", desc: "أداة لجمع معلومات البريد الإلكتروني.", ins: "git clone https://github.com/m4ll0k/Infoga", run: "python3 infoga.py" },
-        { name: "SpiderFoot", cat: "OSINT", desc: "أتمتة جمع المعلومات الاستخباراتية للمواقع.", ins: "git clone https://github.com/smicallef/spiderfoot", run: "python3 sf.py" },
+        <div class="relative z-10 max-w-7xl mx-auto px-7 md:px-12 lg:px-20 w-full">
+            <div class="max-w-4xl">
+                <h1 class="reveal text-5xl md:text-7xl lg:text-[78px] font-bold leading-tight">
+                    Drive Beyond.<br/>
+                    Unlock Pure Power
+                </h1>
+                <button class="reveal mt-8 flex items-center gap-2 border border-foreground text-white px-8 py-4 rounded-full font-medium hover:bg-white/10 transition-colors">
+                    Learn more
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
 
-        // Password & Bruteforce
-        { name: "Hydra", cat: "Bruteforce", desc: "أسرع أداة للتخمين على البروتوكولات (SSH, FTP).", ins: "pkg install hydra", run: "hydra -l user -P pass.txt [IP] ssh" },
-        { name: "John", cat: "Cracking", desc: "أشهر أداة لكسر تشفير كلمات المرور.", ins: "pkg install john", run: "john --wordlist=pass.txt hash.txt" },
-        { name: "Hashcat", cat: "Cracking", desc: "أداة كسر التشفير باستخدام قوة المعالج.", ins: "pkg install hashcat", run: "hashcat -m 0 hash.txt pass.txt" },
-        { name: "Cupp", cat: "Wordlist", desc: "إنشاء قائمة كلمات مرور مخصصة للهدف.", ins: "git clone https://github.com/Mebus/cupp", run: "python3 cupp.py -i" },
-        { name: "Instashell", cat: "Insta", desc: "التخمين على حسابات انستقرام عبر تور.", ins: "git clone https://github.com/maxrooted/instashell", run: "bash instashell.sh" },
-        { name: "Facebook-Brute", cat: "FB", desc: "أداة تخمين على حسابات فيسبوك.", ins: "git clone https://github.com/IHUHACKER/facebook-brute", run: "python3 fb.py" },
+    <!-- Section 3: Connected Systems (BigLinks) -->
+    <section id="biglinks-section" class="bg-black">
+        <!-- Top Half -->
+        <div class="relative py-24 md:py-32 overflow-hidden">
+            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
+                <source src="https://mixkit.imgix.net/videos/preview/mixkit-car-speedometer-on-a-night-drive-34503-0.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-black/60"></div>
 
-        // Wireless
-        { name: "Wifite2", cat: "Wireless", desc: "سكربت آلي لاختراق شبكات الواي فاي.", ins: "pkg install python && pip install wifite", run: "wifite" },
-        { name: "Aircrack-ng", cat: "Wireless", desc: "الحزمة الأساسية لاختراق تشفير WPA/WPA2.", ins: "pkg install aircrack-ng", run: "aircrack-ng" },
-        { name: "Bettercap", cat: "Network", desc: "أداة متطورة لهجمات MITM وفحص الشبكة.", ins: "pkg install bettercap", run: "bettercap" },
-        { name: "Fluxion", cat: "Wireless", desc: "اختراق الواي فاي عبر صفحات تسجيل مزورة.", ins: "git clone https://github.com/FluxionNetwork/fluxion", run: "bash fluxion.sh" },
-        { name: "Wifiphisher", cat: "Wireless", desc: "هجمات الهندسة الاجتماعية على شبكات الواي فاي.", ins: "git clone https://github.com/wifiphisher/wifiphisher", run: "python3 setup.py install" },
+            <div class="relative z-10 max-w-7xl mx-auto px-7 md:px-12 lg:px-20">
+                <div class="max-w-2xl mb-16">
+                    <span class="reveal inline-block px-4 py-1.5 rounded-full border border-primary/30 text-[10px] uppercase tracking-[0.2em] font-bold mb-6 bg-black/20 backdrop-blur-sm">
+                        Connected Systems
+                    </span>
+                    <h2 class="reveal text-4xl md:text-6xl font-bold leading-tight mb-6">
+                        Seamlessly Integrate<br/>Every System
+                    </h2>
+                    <p class="reveal text-primary/70 text-lg md:text-xl">
+                        Our unified platform connects your vehicle's core components with real-time intelligence for an unparalleled driving experience.
+                    </p>
+                </div>
 
-        // DDoS
-        { name: "Slowloris", cat: "DDoS", desc: "تعطيل سيرفرات المواقع بأقل الإمكانيات.", ins: "git clone https://github.com/gkbrk/slowloris", run: "python3 slowloris.py [URL]" },
-        { name: "Hammer", cat: "DDoS", desc: "هجوم DDoS قوي يعتمد على بروتوكول HTTP.", ins: "git clone https://github.com/cyweb/hammer", run: "python3 hammer.py -s [IP]" },
-        { name: "Impulse", cat: "DDoS", desc: "أداة قوية للهجوم على المواقع والرسائل.", ins: "git clone https://github.com/LimerBoy/Impulse", run: "python3 impulse.py" },
-        { name: "Lulzec", cat: "DDoS", desc: "سكربت DDoS بسيط وسريع.", ins: "git clone https://github.com/LulzSecIndia/LULZEC", run: "python3 lulzec.py" },
-
-        // Web Scanning
-        { name: "Nikto", cat: "Scanner", desc: "فحص خوادم الويب عن الثغرات المعروفة.", ins: "pkg install nikto", run: "nikto -h [URL]" },
-        { name: "WPScan", cat: "Wordpress", desc: "فحص مواقع الووردبريس واكتشاف ثغراتها.", ins: "pkg install ruby && gem install wpscan", run: "wpscan --url [URL]" },
-        { name: "WhatWeb", cat: "Web", desc: "التعرف على التقنيات المستخدمة في بناء المواقع.", ins: "pkg install whatweb", run: "whatweb [URL]" },
-        { name: "OWScan", cat: "Scanner", desc: "أداة شاملة لفحص المواقع.", ins: "git clone https://github.com/Gameye98/OWScan", run: "php owscan.php" },
-
-        // Privacy
-        { name: "TorGhost", cat: "Privacy", desc: "تشفير اتصالك بالكامل عبر شبكة تور.", ins: "git clone https://github.com/SusmithHacker/TorGhost", run: "python3 torghost.py" },
-        { name: "Anonym8", cat: "Privacy", desc: "تغيير الـ IP والماك أدريس باستمرار.", ins: "git clone https://github.com/HiroshiSora/Anonym8", run: "bash anonym8.sh" },
-        { name: "Nipe", cat: "Privacy", desc: "جعل ترافيك النظام بالكامل يمر عبر تور.", ins: "git clone https://github.com/htr-tech/nipe", run: "perl nipe.pl install" },
-
-        // Installer & Extra
-        { name: "Tool-X", cat: "Installer", desc: "مثبت لأكثر من 300 أداة في تيرمكس.", ins: "git clone https://github.com/Rajkumrdusad/Tool-X", run: "bash install.aex" },
-        { name: "Lazymux", cat: "Installer", desc: "واجهة رسومية بسيطة لتثبيت الأدوات.", ins: "git clone https://github.com/Gameye98/Lazymux", run: "python2 lazymux.py" },
-        { name: "DarkFly", cat: "Installer", desc: "أداة لتثبيت مئات السكربتات بضغطة واحدة.", ins: "git clone https://github.com/Ranginang67/DarkFly-Tool", run: "python2 install.py" }
-    ];
-
-    // إضافة المزيد من الأدوات الحقيقية لتصل لـ 82
-    const extraTools = [
-        { name: "Commix", cat: "Exploit", desc: "أداة استغلال ثغرات Command Injection.", ins: "git clone https://github.com/commixproject/commix.git", run: "python commix.py" },
-        { name: "Striker", cat: "Recon", desc: "فحص شامل للمعلومات والثغرات للمواقع.", ins: "git clone https://github.com/s0md3v/Striker", run: "python3 striker.py" },
-        { name: "Termux-Banner", cat: "Style", desc: "تغيير واجهة تيرمكس وإضافة اسمك.", ins: "git clone https://github.com/Bhai-G/Termux-Banner", run: "bash requirement.sh" },
-        { name: "IP-Tracer", cat: "OSINT", desc: "تعقب وتحديد معلومات أي IP.", ins: "git clone https://github.com/rajkumrdusad/IP-Tracer", run: "trace -t [IP]" },
-        { name: "Nghack", cat: "Phishing", desc: "أداة تصيد قوية وبسيطة.", ins: "git clone https://github.com/thelinuxchoice/nghack", run: "bash nghack.sh" },
-        { name: "Cam-Hackers", cat: "OSINT", desc: "اختراق كاميرات المراقبة المتاحة عالمياً.", ins: "git clone https://github.com/AngelSecurityTeam/Cam-Hackers", run: "python3 cam-hackers.py" },
-        { name: "Trape", cat: "OSINT", desc: "تتبع الأشخاص عبر الإنترنت بدقة.", ins: "git clone https://github.com/jofpin/trape", run: "python3 trape.py" },
-        { name: "Xerosploit", cat: "MITM", desc: "هجمات رجل في المنتصف للشبكات المحلية.", ins: "git clone https://github.com/LionSec/xerosploit", run: "python xerosploit.py" },
-        { name: "A-Rat", cat: "RAT", desc: "توليد فيروسات تحكم عن بعد للاندرويد.", ins: "git clone https://github.com/Rex70/A-Rat", run: "python2 ARat.py" },
-        { name: "SayCheese", cat: "Phishing", desc: "اختراق كاميرا الهاتف عبر رابط.", ins: "git clone https://github.com/thelinuxchoice/saycheese", run: "bash saycheese.sh" },
-        { name: "Ngrok", cat: "Tunnel", desc: "فتح بورتات ونشر الروابط خارج الشبكة.", ins: "pkg install wget && wget https://bin.equinox.io/c/4VmD4zmjUXv/ngrok-stable-linux-arm.zip", run: "./ngrok http 8080" },
-        { name: "WPSeku", cat: "WP", desc: "فحص ثغرات الووردبريس.", ins: "git clone https://github.com/m4ll0k/WPSeku", run: "python3 wpseku.py" },
-        { name: "Katana", cat: "Framework", desc: "إطار عمل شامل لجمع المعلومات.", ins: "git clone https://github.com/Shadow00715/Katana", run: "python3 katana.py" },
-        { name: "Ghost-Phisher", cat: "Phishing", desc: "تصيد متطور للواي فاي والإيميل.", ins: "git clone https://github.com/savio-code/ghost-phisher", run: "python ghost.py" },
-        { name: "D-TECT", cat: "Scanner", desc: "فحص الثغرات الأمنية للمواقع.", ins: "git clone https://github.com/shawarkhanethicalhacker/D-TECT", run: "python2 d-tect.py" },
-        { name: "Dirsearch", cat: "Web", desc: "البحث عن مسارات الملفات المخفية في المواقع.", ins: "git clone https://github.com/maurosoria/dirsearch", run: "python3 dirsearch.py -u [URL]" },
-        { name: "XSStrike", cat: "Web", desc: "أداة قوية لاستغلال ثغرات XSS.", ins: "git clone https://github.com/s0md3v/XSStrike", run: "python3 xsstrike.py" },
-        { name: "Blazy", cat: "Web", desc: "فحص صفحات تسجيل الدخول عن الثغرات.", ins: "git clone https://github.com/s0md3v/Blazy", run: "python blazy.py" },
-        { name: "Sublist3r", cat: "OSINT", desc: "البحث عن النطاقات الفرعية (Subdomains).", ins: "git clone https://github.com/aboul3la/Sublist3r", run: "python3 sublist3r.py" },
-        { name: "Admin-Finder", cat: "Web", desc: "البحث عن لوحة تحكم الأدمن في المواقع.", ins: "git clone https://github.com/thelinuxchoice/admin-finder", run: "bash admin-finder.sh" },
-        { name: "EvilURL", cat: "Phishing", desc: "توليد روابط مخادعة بأسماء نطاقات وهمية.", ins: "git clone https://github.com/UndeadSec/EvilURL", run: "python3 evilurl.py" },
-        { name: "Web-Killer", cat: "Scanner", desc: "أداة لجمع معلومات الويب.", ins: "git clone https://github.com/ultrasecurity/web-killer", run: "python3 web-killer.py" },
-        { name: "Kali-Nethunter", cat: "OS", desc: "تثبيت كالي لينكس داخل تيرمكس.", ins: "wget -O install-nethunter-termux https://offs.ec/2Mdg7iR", run: "bash install-nethunter-termux" }
-    ];
-
-    const fullArsenal = [...tools, ...extraTools];
-
-    function renderTools(filter = '') {
-        const grid = document.getElementById('toolsGrid');
-        grid.innerHTML = '';
-        const filtered = fullArsenal.filter(t => t.name.toLowerCase().includes(filter.toLowerCase()) || t.cat.toLowerCase().includes(filter.toLowerCase()));
-        
-        filtered.forEach((t, i) => {
-            grid.innerHTML += `
-                <div class="tool-card">
-                    <span class="cat-tag">${t.cat}</span>
-                    <h3 class="tool-title">${t.name}</h3>
-                    <p class="tool-desc">${t.desc}</p>
-                    <div class="cmd-box">
-                        <span class="cmd-label">INSTALL COMMAND:</span>
-                        <div class="cmd-text" id="ins_${i}">${t.ins}</div>
+                <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-4 mb-12">
+                    <!-- Icon Grid (12 icons) -->
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="gauge" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
                     </div>
-                    <button class="btn" style="margin-bottom:10px" onclick="copyText('ins_${i}')">COPY INSTALL</button>
-                    <div class="cmd-box">
-                        <span class="cmd-label">RUN COMMAND:</span>
-                        <div class="cmd-text" id="run_${i}">${t.run}</div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="zap" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
                     </div>
-                    <button class="btn" onclick="copyText('run_${i}')">COPY RUN</button>
-                </div>`;
-        });
-    }
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="shield" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="cog" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="fuel" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="navigation" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="bluetooth" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="wifi" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="radio" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="car" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="wrench" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                    <div class="reveal flex items-center justify-center w-20 h-20 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md mx-auto">
+                        <i data-lucide="settings" class="w-8 h-8 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                    </div>
+                </div>
 
-    function copyText(id) {
-        const text = document.getElementById(id).innerText;
-        navigator.clipboard.writeText(text);
-        const toast = document.getElementById('toast');
-        toast.style.display = 'block';
-        setTimeout(() => toast.style.display = 'none', 2000);
-    }
+                <button class="reveal px-8 py-3 rounded-full border border-primary/30 font-medium hover:bg-white/5 transition-colors">
+                    Explore All
+                </button>
+            </div>
+        </div>
 
-    document.getElementById('toolSearch').addEventListener('input', (e) => renderTools(e.target.value));
-    setInterval(() => { document.getElementById('clock').innerText = new Date().toLocaleTimeString(); }, 1000);
-    
-    // Matrix Effect
-    const canvas = document.getElementById('matrix');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-    const drops = Array(Math.floor(canvas.width/20)).fill(1);
-    function draw() {
-        ctx.fillStyle = "rgba(1, 4, 9, 0.05)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#00ff88"; ctx.font = "15px monospace";
-        drops.forEach((y, i) => {
-            const char = String.fromCharCode(0x30A0 + Math.random() * 96);
-            ctx.fillText(char, i * 20, y * 20);
-            if (y * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
-            drops[i]++;
+        <!-- Bottom Half: Stacked Links -->
+        <div class="max-w-7xl mx-auto px-7 md:px-12 lg:px-20 py-24">
+            <div class="flex flex-col">
+                <div class="reveal group border-b border-primary/10 py-12 cursor-pointer transition-opacity hover:opacity-50">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-5xl md:text-7xl lg:text-[110px] font-bold uppercase tracking-tighter">Find a dealer</h2>
+                        <i data-lucide="chevron-right" class="w-12 h-12 lg:w-20 lg:h-20 text-primary/30"></i>
+                    </div>
+                </div>
+                <div class="reveal group border-b border-primary/10 py-12 cursor-pointer transition-opacity hover:opacity-50">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-5xl md:text-7xl lg:text-[110px] font-bold uppercase tracking-tighter">Fleet & lease</h2>
+                        <i data-lucide="chevron-right" class="w-12 h-12 lg:w-20 lg:h-20 text-primary/30"></i>
+                    </div>
+                </div>
+                <div class="reveal group border-b border-primary/10 py-12 cursor-pointer transition-opacity hover:opacity-50">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-5xl md:text-7xl lg:text-[110px] font-bold uppercase tracking-tighter">Book a test drive</h2>
+                        <i data-lucide="chevron-right" class="w-12 h-12 lg:w-20 lg:h-20 text-primary/30"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Services -->
+    <section id="services-section" class="relative py-24 lg:py-32 bg-black overflow-hidden">
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <source src="https://mixkit.imgix.net/videos/preview/mixkit-sports-car-driving-through-a-dark-city-40019-0.mp4" type="video/mp4">
+        </video>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-7 md:px-12 lg:px-20 text-center">
+            <span class="reveal inline-block px-4 py-1.5 rounded-full border border-primary/30 text-[10px] uppercase tracking-[0.2em] font-bold mb-6">
+                Next-Gen Driving
+            </span>
+            <h2 class="reveal text-4xl md:text-6xl font-bold leading-tight mb-16">
+                Design, build and perfect<br/>every single detail
+            </h2>
+
+            <div class="reveal glass-card max-w-2xl mx-auto rounded-2xl p-8 md:p-12 text-left">
+                <h3 class="text-3xl font-bold mb-6">Effortless, All-Electric Performance</h3>
+                <p class="text-primary/70 mb-8 leading-relaxed">
+                    Experience a new era of automotive excellence with our adaptive technology that responds to your every move, ensuring peak efficiency and thrilling performance on every journey.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-4">
+                        <i data-lucide="zap" class="w-6 h-6 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                        <span class="font-medium">Full-spectrum torque & drivetrain control</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <i data-lucide="zap" class="w-6 h-6 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                        <span class="font-medium">Personalised driving & comfort profiles</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <i data-lucide="zap" class="w-6 h-6 text-accent-warm drop-shadow-[0_0_8px_hsl(25,100%,50%)]"></i>
+                        <span class="font-medium">Track range & plan routes easily</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: About -->
+    <section id="about-section" class="py-24 lg:py-32 bg-black">
+        <div class="max-w-7xl mx-auto px-7 md:px-12 lg:px-20">
+            <div class="reveal flex items-center gap-3 mb-8">
+                <div class="h-px w-6 bg-primary/40"></div>
+                <span class="text-xs uppercase tracking-widest text-primary/60 font-medium">About Us</span>
+            </div>
+
+            <h2 class="reveal text-4xl md:text-6xl font-bold leading-tight mb-16 max-w-5xl">
+                Why You Absolutely Should<br/>
+                <span class="text-primary/50">Experience Our Electric Range</span>
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=500&auto=format&fit=crop" class="reveal w-1/3 aspect-[3/4] object-contain rounded-lg bg-white/5 h-64" alt="Shape 1">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=500&auto=format&fit=crop" class="reveal w-1/3 aspect-[3/4] object-contain rounded-lg bg-white/5 h-64" alt="Shape 2">
+                    <img src="https://images.unsplash.com/photo-1633167606207-d840b5070fc2?q=80&w=500&auto=format&fit=crop" class="reveal w-1/3 aspect-[3/4] object-contain rounded-lg bg-white/5 h-64" alt="Shape 3">
+                </div>
+                <div class="space-y-8">
+                    <p class="reveal text-lg text-primary/70 leading-relaxed">
+                        We are committed to pushing the boundaries of what's possible in the electric vehicle space. Our mission is to combine luxury with sustainability, creating machines that are as beautiful as they are efficient.
+                    </p>
+                    <p class="reveal text-lg text-primary/70 leading-relaxed">
+                        Every curve, every line, and every line of code is meticulously crafted to ensure that you don't just drive—you experience the future of motion. Join us on our journey to redefine the road.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Audience -->
+    <section id="audience-section" class="py-24 lg:py-32 bg-black border-t border-primary/5">
+        <div class="max-w-7xl mx-auto px-7 md:px-12 lg:px-20">
+            <div class="reveal flex items-center gap-3 mb-8">
+                <div class="h-px w-6 bg-primary/40"></div>
+                <span class="text-xs uppercase tracking-widest text-primary/60 font-medium">For Whom?</span>
+            </div>
+
+            <h2 class="reveal text-4xl md:text-6xl font-bold leading-tight mb-16 max-w-5xl">
+                Who Should Experience<br/>
+                <span class="text-primary/50">Our Electric Range</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+                <!-- Card 1: Circular -->
+                <div class="reveal aspect-square rounded-full border border-primary/10 overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110" alt="Audience Icon">
+                </div>
+                <!-- Card 2: Rounded -->
+                <div class="reveal aspect-square rounded-3xl border border-primary/10 flex flex-col items-center justify-center p-8 text-center group hover:bg-white/5 transition-colors">
+                    <i data-lucide="users" class="w-12 h-12 text-primary/50 mb-6 group-hover:text-primary transition-colors"></i>
+                    <span class="text-[10px] uppercase tracking-[0.3em] font-bold">Modern Families</span>
+                </div>
+                <!-- Card 3: Rounded -->
+                <div class="reveal aspect-square rounded-3xl border border-primary/10 flex flex-col items-center justify-center p-8 text-center group hover:bg-white/5 transition-colors">
+                    <i data-lucide="gauge" class="w-12 h-12 text-primary/50 mb-6 group-hover:text-primary transition-colors"></i>
+                    <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-center">Performance Seekers</span>
+                </div>
+                <!-- Card 4: Rounded -->
+                <div class="reveal aspect-square rounded-3xl border border-primary/10 flex flex-col items-center justify-center p-8 text-center group hover:bg-white/5 transition-colors">
+                    <i data-lucide="wrench" class="w-12 h-12 text-primary/50 mb-6 group-hover:text-primary transition-colors"></i>
+                    <span class="text-[10px] uppercase tracking-[0.3em] font-bold">Tech Enthusiasts</span>
+                </div>
+            </div>
+
+            <div class="reveal mt-16 p-8 md:p-12 rounded-[2rem] border border-primary/10 bg-white/[0.02] text-center">
+                <p class="text-primary/60 max-w-3xl mx-auto leading-relaxed">
+                    Our electric range is designed for those who demand more from their vehicle. Whether you're looking for efficiency, power, or cutting-edge technology, we have something that will exceed your expectations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: CTA -->
+    <section id="cta-section" class="py-16 lg:py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-7 md:px-12 lg:px-20">
+            <div class="relative overflow-hidden rounded-2xl p-12 md:p-24 min-h-[500px] flex items-center">
+                <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
+                    <source src="https://mixkit.imgix.net/videos/preview/mixkit-sports-car-driving-through-a-dark-city-40019-0.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/50"></div>
+
+                <div class="relative z-10 max-w-2xl">
+                    <h2 class="reveal text-4xl md:text-6xl font-bold leading-tight mb-8">
+                        Experience the future<br/>of driving today.
+                    </h2>
+                    <p class="reveal text-lg md:text-xl text-primary/80 mb-12">
+                        Book your test drive — one click, instant access.<br/>No commitment, pure electric.
+                    </p>
+                    <button class="reveal flex items-center gap-4 bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium hover:opacity-90 transition-opacity">
+                        Book a Test Drive
+                        <span class="flex items-center justify-center w-8 h-8 rounded-full bg-foreground text-primary">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Space -->
+    <footer class="py-12 bg-black text-center text-primary/30 text-xs tracking-widest uppercase">
+        &copy; 2024 Electric. All rights reserved.
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const logo = document.getElementById('logo');
+        const ctaButton = document.getElementById('cta-button');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-black/80', 'backdrop-blur-xl', 'border-primary/10', 'shadow-2xl');
+                navbar.classList.remove('border-transparent');
+                logo.classList.replace('text-black', 'text-white');
+                ctaButton.classList.replace('bg-black', 'bg-white');
+                ctaButton.classList.replace('text-white', 'text-black');
+            } else {
+                navbar.classList.remove('bg-black/80', 'backdrop-blur-xl', 'border-primary/10', 'shadow-2xl');
+                navbar.classList.add('border-transparent');
+                logo.classList.replace('text-white', 'text-black');
+                ctaButton.classList.replace('bg-white', 'bg-black');
+                ctaButton.classList.replace('text-black', 'text-white');
+            }
         });
-    }
-    setInterval(draw, 50);
-    renderTools();
-</script>
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            mobileMenu.classList.add('flex');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+        });
+
+        // Close menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+    </script>
 </body>
 </html>
