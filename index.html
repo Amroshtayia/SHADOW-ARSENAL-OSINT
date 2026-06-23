@@ -15,7 +15,8 @@
     .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
     .stat-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
     .stat-item { background: var(--panel); border: 1px solid #30363d; padding: 1rem; border-radius: 8px; text-align: center; border-bottom: 3px solid var(--accent); }
-    .search-bar { width: 100%; max-width: 800px; margin: 0 auto 3rem; display: block; background: #161b22; border: 1px solid #30363d; padding: 1rem; border-radius: 50px; color: #fff; outline: none; text-align: center; }
+    .search-bar { width: 100%; max-width: 800px; margin: 0 auto 3rem; display: block; background: #161b22; border: 1px solid #30363d; padding: 1rem; border-radius: 50px; color: #fff; text-align: center; }
+    .search-bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
     .tool-card { background: var(--panel); border: 1px solid #30363d; border-radius: 12px; padding: 1.5rem; transition: 0.3s; display: flex; flex-direction: column; }
     .tool-card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
@@ -27,7 +28,9 @@
     .cmd-text { font-size: 0.7rem; color: var(--accent); word-break: break-all; font-weight: bold; }
     .btn { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 8px; border-radius: 4px; cursor: pointer; font-size: 0.7rem; font-family: 'Orbitron'; margin-top: auto; transition: 0.3s; }
     .btn:hover { background: var(--accent); color: #000; }
+    .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
     .toast { position: fixed; bottom: 20px; left: 20px; background: var(--accent); color: #000; padding: 12px 24px; border-radius: 5px; font-weight: 900; display: none; z-index: 10000; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
 </style>
 </head>
 <body>
@@ -38,10 +41,11 @@
         <div class="stat-item"><span style="display:block; font-size:1.5rem; color:#fff">82</span><span style="font-size:0.6rem">UNIQUE TOOLS</span></div>
         <div class="stat-item"><span style="display:block; font-size:1.5rem; color:var(--accent)">100%</span><span style="font-size:0.6rem">VERIFIED</span></div>
     </div>
-    <input type="text" id="toolSearch" class="search-bar" placeholder="ابحث عن أي أداة من الـ 82 أداة الحقيقية...">
+    <label for="toolSearch" class="sr-only">البحث عن الأدوات (Search for tools)</label>
+    <input type="text" id="toolSearch" class="search-bar" placeholder="ابحث عن أي أداة من الـ 82 أداة الحقيقية..." aria-label="البحث عن الأدوات">
     <div class="tools-grid" id="toolsGrid"></div>
 </div>
-<div id="toast" class="toast">COPIED TO CLIPBOARD! 💀</div>
+<div id="toast" class="toast" role="status" aria-live="polite">COPIED TO CLIPBOARD! 💀</div>
 
 <script>
     const tools = [
@@ -151,12 +155,12 @@
                         <span class="cmd-label">INSTALL COMMAND:</span>
                         <div class="cmd-text" id="ins_${i}">${t.ins}</div>
                     </div>
-                    <button class="btn" style="margin-bottom:10px" onclick="copyText('ins_${i}')">COPY INSTALL</button>
+                    <button class="btn" style="margin-bottom:10px" onclick="copyText('ins_${i}')" aria-label="Copy install command for ${t.name}">COPY INSTALL</button>
                     <div class="cmd-box">
                         <span class="cmd-label">RUN COMMAND:</span>
                         <div class="cmd-text" id="run_${i}">${t.run}</div>
                     </div>
-                    <button class="btn" onclick="copyText('run_${i}')">COPY RUN</button>
+                    <button class="btn" onclick="copyText('run_${i}')" aria-label="Copy run command for ${t.name}">COPY RUN</button>
                 </div>`;
         });
     }
